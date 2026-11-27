@@ -1,17 +1,42 @@
-# Night City Collector — démo
+Night City Collector
 
-Un classeur de collection indépendant créé par des fans. Cette démo contient 24 impressions fictives, avec des visuels dessinés en CSS. Elle permet de feuilleter le classeur, rechercher et filtrer les cartes, modifier les quantités, changer la couverture et importer ou exporter une sauvegarde de démo.
+Night City Collector is an unofficial fan project inspired by the experience of flipping through a physical trading card binder. I built it to keep track of my Cyberpunk TCG collection and quickly check which printings I still need.
 
-## Essayer dans un navigateur
+## Try the public demo
 
-Ouvrir `collection.html` dans un navigateur moderne. La démo fonctionne hors ligne. Ses sauvegardes JSON sont propres à cette édition.
+Open [collection.html](collection.html) in a modern browser. The demo runs offline and includes **24 fictional printings** with CSS artwork.
 
-## Compiler pour Android
+- Flip through two-page spreads using the arrow buttons or a swipe.
+- Search for a card or filter the binder by all, owned, or missing printings.
+- Open a card to adjust its quantity, and pick a binder cover color.
+- Export your demo collection as a JSON backup and import it again later.
 
-Prévoir PowerShell 7, OpenJDK 17, la plateforme Android 35 et les Android Build Tools 35.0.0. Le script attend un répertoire `.android-tools` contenant le JDK dans un dossier `jdk-*` et le SDK dans `sdk`. Si ces outils sont ailleurs, définir `NCC_TOOLCHAIN` avec le chemin absolu du dossier qui contient le JDK et le SDK.
+The browser and Android versions store their collections locally. Use a demo JSON export to move your collection between them.
 
-Depuis la racine de ce dossier, lancer `./android/build.ps1`. Le script génère `NCC-Demo-debug.apk`, signé avec une clé de test locale. Android 11 ou plus récent est nécessaire. Le paquet de démo utilise le nom `com.nightcitycollector.demo` et dispose de son propre stockage.
+## What’s in this repository
 
-## Crédits et licences
+This repository contains the public demo, its Android wrapper, and the build script. My personal version uses real cards. It gets artwork URLs from NetDeck, which powers the official Cyberpunk TCG catalog, and uses Fixer Datapad as an artwork fallback. Card details in that version also link to Cardmarket, where I can check prices, compare listings, or buy a copy.
 
-Voir `credits.txt` pour les notices de tiers et `Electrolize-LICENSE.txt` pour la police. Le code propre à la démo est sous licence MIT. La police et les éléments de tiers conservent leurs propres licences et notices.
+The public demo uses fictional cards so the real catalog, card text, illustrations, and external integrations stay out of the shared code and APK. The real cards and their artwork belong to their respective rights holders.
+
+## Build the Android APK
+
+On Windows, you’ll need **PowerShell 7**, **OpenJDK 17**, **Android SDK Platform 35**, and **Android SDK Build Tools 35.0.0**. The build script looks for the JDK under `.android-tools/jdk-*` and the SDK under `.android-tools/sdk`. If you keep the tools elsewhere, set the `NCC_TOOLCHAIN` environment variable to the absolute path of the directory containing the JDK and SDK folders.
+
+From the repository root, run:
+
+```powershell
+./android/build.ps1
+```
+
+The script generates `NCC-Demo-debug.apk` in the repository root and signs it with a locally generated test key. The APK requires **Android 11 or later** and uses the package ID `com.nightcitycollector.demo`, with separate storage from the personal version.
+
+## Feedback and contributions
+
+If you try the demo, I’d love to hear how navigation feels on a phone and whether it’s easy to find a missing printing or add a copy. Bug reports, suggestions, and pull requests are welcome. For a display issue, a screenshot and your device or browser version are helpful.
+
+I used Codex to help write and revise the code, explore visual options, and set up the Android build. I made the feature and design decisions as the project evolved.
+
+## License and credits
+
+The original demo code is available under the [MIT License](LICENSE). Third-party notices are listed in [credits.txt](credits.txt), and Electrolize is distributed under its own [SIL Open Font License](Electrolize-LICENSE.txt).
